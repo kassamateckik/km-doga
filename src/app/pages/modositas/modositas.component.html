@@ -1,0 +1,12 @@
+<form>
+    <label for="method">Metódus:</label>
+    <input type="text" name="method" id="method" [(ngModel)]="method">
+    <br>
+    <label for="amount">Mennyiség:</label>
+    <input type="number" name="amount" id="amount" [(ngModel)]="amount">
+    <br>
+    <label for="date">Dátum:</label>
+    <input type="date" name="date" id="date" [(ngModel)]="date">
+    <br>
+    <input type="button" value="Mentés" (click)="mentes()">
+</form>

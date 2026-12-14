@@ -1,0 +1,35 @@
+<table>    
+    <tr>
+        <th>ID</th>
+        <th>Fizetési metódus</th>
+        <th>Mennyiség</th>
+        <th>Dátum</th>
+    </tr>
+    @for (fizetes of fizetesek(); track fizetes.id) {
+        <tr>
+            <td>{{fizetes.id}}</td>
+            <td>{{fizetes.payment_method}}</td>
+            <td>{{fizetes.amount}}</td>
+            <td>{{fizetes.payment_date}}</td>
+            <td><input type="button" value="Törlés" (click)="fizetesTorles(fizetes.id)"></td>
+            <td><input type="button" value="Módosít" routerLink="/modositas/{{fizetes.id}}"></td>
+        </tr>
+    }
+</table>
+
+<input type="button" value="Beszúrás" (click)="beszurMegnyit()">
+
+@if (aktivBeszuras) {
+    <form>
+        <label for="method">Metódus:</label>
+        <input type="text" name="method" id="method" [(ngModel)]="method">
+        <br>
+        <label for="amount">Mennyiség:</label>
+        <input type="number" name="amount" id="amount" [(ngModel)]="amount">
+        <br>
+        <label for="date">Dátum:</label>
+        <input type="date" name="date" id="date" [(ngModel)]="date">
+        <br>
+        <input type="button" value="Véglegesítés" (click)="beszur()">
+    </form>
+}
